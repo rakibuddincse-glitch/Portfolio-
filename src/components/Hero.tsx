@@ -1,228 +1,424 @@
-import { ArrowDown, Code2, Download, MessageCircle, Microscope } from 'lucide-react';
-import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
+import {
+  ArrowDown,
+  ArrowUpRight,
+  BookOpen,
+  Briefcase,
+  Code2,
+  Cpu,
+  Download,
+  FolderGit2,
+  GraduationCap,
+  Mail,
+  Terminal as TerminalIcon,
+} from 'lucide-react';
+import { motion } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
-import { lazy, Suspense, type MouseEvent } from 'react';
+import { useState } from 'react';
+import { useTerminal } from './TerminalContext';
+import { projects } from '../data/projects';
 
-const Network3D = lazy(() => import('./Network3D'));
-
-const trackResumeDownload = () => {
-  console.log('📊 Resume download tracked');
-};
-
-const trackButtonClick = (buttonName: string) => {
-  console.log('📊 Button click tracked:', buttonName);
-};
-
-const identities = [
-  {
-    icon: Microscope,
-    label: 'Researcher',
-    description: 'Starts from a question and a baseline, then documents every run.',
-  },
-  {
-    icon: Code2,
-    label: 'Engineer',
-    description: 'Turns the result into an interface, an API, and a service.',
-  },
+const researchPillars = [
+  'Natural Language Processing (NLP)',
+  'Vision-Language Models (VLMs)',
+  '3D Vision',
+  'Spatial Intelligence',
+  'World Models',
+  'Embodied AI',
+  'Explainable AI (XAI)',
 ];
 
+type DossierTab = 'overview' | 'stack' | 'links';
+
 const Hero = () => {
-
-  const reduceMotion = useReducedMotion();
-  const pointerX = useMotionValue(0);
-  const pointerY = useMotionValue(0);
-  const driftX = useSpring(pointerX, { stiffness: 55, damping: 18, mass: 0.6 });
-  const driftY = useSpring(pointerY, { stiffness: 55, damping: 18, mass: 0.6 });
-
-  const handlePointerMove = (event: MouseEvent<HTMLElement>) => {
-    if (reduceMotion) return;
-    pointerX.set((event.clientX / window.innerWidth - 0.5) * 28);
-    pointerY.set((event.clientY / window.innerHeight - 0.5) * 28);
-  };
+  const { toggleTerminal } = useTerminal();
+  const [tab, setTab] = useState<DossierTab>('overview');
 
   const titles = [
-    "AI Researcher",
-    1500,
-    "Machine Learning Engineer",
-    1500,
-    "Software Engineer",
-    1500,
-    "Open Source Contributor",
-    1500,
+    'AI Researcher',
+    1600,
+    'Machine Learning Engineer',
+    1600,
+    'NLP & Vision-Language Models',
+    1600,
+    '3D Vision & Embodied AI',
+    1600,
   ];
 
-  const handleResumeDownload = () => {
-    trackResumeDownload();
-    trackButtonClick('download_resume');
-  };
+  const researchCount = projects.filter((p) => p.track === 'research').length;
+  const engineeringCount = projects.filter((p) => p.track === 'engineering').length;
 
   return (
-    <section
-      onMouseMove={handlePointerMove}
-      className="relative min-h-screen flex items-center justify-center bg-black text-white font-sans overflow-hidden"
-    >
-      
-      {/* Delicate grid background - Minimalist staple */}
+    <section className="relative min-h-screen flex items-center bg-background text-foreground font-sans overflow-hidden pt-24 pb-16">
+      {/* Clean hairline grid */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] animate-drift motion-reduce:animate-none"
-      ></div>
-
-      {/* Soft light that breathes behind the headline */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/4 h-[420px] w-[420px] rounded-full bg-white/[0.04] blur-3xl animate-[pulse_7s_ease-in-out_infinite] motion-reduce:animate-none"
+        className="absolute inset-0 z-0 bg-research-grid opacity-35 [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_80%)]"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full pt-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center min-h-[80vh]">
+      {/* Subtle ambient glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-36 left-1/4 h-[420px] w-[420px] rounded-full bg-primary/10 blur-[120px]"
+      />
 
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Content */}
-          <div className="text-left space-y-7">
-            
+          <div className="lg:col-span-7 text-left space-y-6">
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.45 }}
+              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface border border-border text-xs font-mono text-muted-foreground"
             >
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-zinc-400">
-                <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span>
-                Open to research & engineering roles
-              </div>
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              AI Researcher &amp; ML Engineer · B.Sc. CSE
             </motion.div>
 
-            <div className="space-y-4">
+            <div className="space-y-3">
               <motion.h1
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter"
+                transition={{ duration: 0.5, delay: 0.06 }}
+                className="font-display text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-foreground"
               >
                 Rakib Uddin
               </motion.h1>
 
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="h-10 sm:h-12 md:h-14 lg:h-16"
+                transition={{ duration: 0.5, delay: 0.12 }}
+                className="h-9 sm:h-11 flex items-center"
               >
-                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight text-zinc-400">
-                  <TypeAnimation
-                    sequence={titles}
-                    wrapper="span"
-                    speed={50}
-                    repeat={Infinity}
-                  />
+                <h2 className="font-display text-xl sm:text-2xl md:text-3xl font-medium tracking-tight text-primary">
+                  <TypeAnimation sequence={titles} wrapper="span" speed={52} repeat={Infinity} />
                 </h2>
               </motion.div>
             </div>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="text-base sm:text-lg text-zinc-500 max-w-lg leading-relaxed"
+              transition={{ duration: 0.5, delay: 0.18 }}
+              className="text-base sm:text-lg text-muted-foreground max-w-2xl leading-relaxed"
             >
-              I work on both halves of a machine-learning result: the{' '}
-              <span className="text-zinc-200">experiment</span> that answers the
-              question, and the <span className="text-zinc-200">system</span> that
-              keeps the answer available.
+              Investigating intelligent systems that perceive, reason, and act reliably across language, vision, and physical space — paired with production-grade machine learning engineering.
             </motion.p>
 
-            {/* Two modes of the same work */}
+            {/* Research Area Tags */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/10 border border-white/10 max-w-xl"
+              transition={{ duration: 0.5, delay: 0.24 }}
+              className="space-y-2.5 max-w-2xl"
             >
-              {identities.map((identity) => (
-                <div key={identity.label} className="bg-black p-4 transition-colors duration-300 hover:bg-white/[0.03]">
-                  <div className="flex items-center gap-2 text-[10px] font-mono tracking-widest text-zinc-500 uppercase mb-2">
-                    <identity.icon className="w-3.5 h-3.5" aria-hidden="true" />
-                    {identity.label}
-                  </div>
-                  <p className="text-xs text-zinc-400 leading-relaxed">
-                    {identity.description}
-                  </p>
-                </div>
-              ))}
+              <p className="text-[11px] font-mono uppercase tracking-widest text-muted-foreground">
+                Research Areas
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {researchPillars.map((area) => (
+                  <a
+                    key={area}
+                    href="#research-interests"
+                    className="px-3 py-1 rounded-md bg-surface border border-border text-xs font-mono text-foreground hover:border-primary/50 hover:text-primary transition-colors"
+                  >
+                    {area}
+                  </a>
+                ))}
+              </div>
             </motion.div>
 
-            {/* Minimalist Buttons */}
+            {/* Primary CTAs */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-              className="flex flex-col sm:flex-row gap-4"
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="flex flex-wrap gap-3 pt-2"
             >
               <a
-                href="#research-projects"
-                onClick={() => trackButtonClick('research_work')}
-                className="group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md font-medium text-sm transition-all duration-200 bg-white text-black hover:bg-zinc-200"
+                href="#projects"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-medium text-sm transition-opacity bg-primary text-primary-foreground hover:opacity-90"
               >
-                See the research
-                <Microscope className="w-4 h-4" />
+                <FolderGit2 className="w-4 h-4" />
+                View Projects
               </a>
 
               <a
-                href="#engineering-work"
-                onClick={() => trackButtonClick('engineering_work')}
-                className="group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md font-medium text-sm transition-all duration-200 bg-transparent text-white border border-white/20 hover:bg-white/10"
+                href="#publications"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-medium text-sm transition-colors bg-surface border border-border text-foreground hover:border-primary/50"
               >
-                See the engineering
-                <Code2 className="w-4 h-4" />
+                <BookOpen className="w-4 h-4 text-primary" />
+                Publications
               </a>
-            </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.6 }}
-              className="flex flex-wrap items-center gap-6 text-xs font-mono text-zinc-500"
-            >
-              <a
-                href="#contact"
-                onClick={() => trackButtonClick('get_in_touch')}
-                className="inline-flex items-center gap-2 hover:text-white transition-colors"
-              >
-                <MessageCircle className="w-3.5 h-3.5" />
-                Start a conversation
-              </a>
               <a
                 href="/Rakib-resume.pdf"
                 download
-                onClick={handleResumeDownload}
-                className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-medium text-sm transition-colors bg-surface border border-border text-muted-foreground hover:text-foreground hover:border-primary/40"
               >
-                <Download className="w-3.5 h-3.5" />
-                Download CV
+                <Download className="w-4 h-4" />
+                CV
               </a>
             </motion.div>
-          </div>
 
-          {/* Right Content - Monochrome 3D or Simple Graphic */}
-          <div className="relative hidden lg:block animate-fade-in delay-700">
+            {/* Utility row */}
             <motion.div
-              style={reduceMotion ? undefined : { x: driftX, y: driftY }}
-              className="relative w-full h-[600px] flex items-center justify-center opacity-70 grayscale"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.36 }}
+              className="flex flex-wrap items-center gap-6 pt-1 text-xs font-mono text-muted-foreground"
             >
-              <Suspense fallback={
-                <div className="w-full h-full flex items-center justify-center text-xs font-mono text-zinc-600">
-                   [ LOADING MODULE ]
-                </div>
-              }>
-                <Network3D />
-              </Suspense>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5" />
+                rakibuddinraki2003@gmail.com
+              </a>
+              <button
+                type="button"
+                onClick={toggleTerminal}
+                className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
+              >
+                <TerminalIcon className="w-3.5 h-3.5" />
+                CLI Mode
+              </button>
             </motion.div>
           </div>
+
+          {/* Right Content - Interactive Researcher Dossier Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.2 }}
+            className="lg:col-span-5"
+          >
+            <div className="rounded-2xl border border-border bg-surface shadow-sm overflow-hidden">
+              {/* Top bar */}
+              <div className="flex items-center justify-between px-5 py-3 border-b border-border bg-muted/40">
+                <span className="text-[11px] font-mono text-muted-foreground">
+                  researcher_profile.md
+                </span>
+                <div className="flex items-center gap-1 bg-background border border-border rounded-lg p-0.5">
+                  {(['overview', 'stack', 'links'] as DossierTab[]).map((t) => (
+                    <button
+                      key={t}
+                      type="button"
+                      onClick={() => setTab(t)}
+                      className={`px-2.5 py-1 rounded-md text-[10px] font-mono uppercase tracking-wider transition-colors ${
+                        tab === t
+                          ? 'bg-primary text-primary-foreground font-medium'
+                          : 'text-muted-foreground hover:text-foreground'
+                      }`}
+                    >
+                      {t}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="p-6 space-y-5">
+                {tab === 'overview' && (
+                  <>
+                    <div className="space-y-3">
+                      <a
+                        href="#experience"
+                        className="flex items-start gap-3.5 p-3.5 rounded-xl border border-border bg-background/60 hover:border-primary/40 transition-colors"
+                      >
+                        <div className="w-9 h-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+                          <Briefcase className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-[11px] font-mono text-primary uppercase tracking-wider">
+                            Experience
+                          </p>
+                          <p className="text-sm font-semibold text-foreground mt-0.5">
+                            ML Engineer Intern · FlyRank AI
+                          </p>
+                          <p className="text-xs text-muted-foreground mt-0.5">
+                            Search Intelligence &amp; Leakage-Aware Scoring · Jun–Sep 2026
+                          </p>
+                        </div>
+                      </a>
+
+                      <a
+                        href="#education"
+                        className="flex items-start gap-3.5 p-3.5 rounded-xl border border-border bg-background/60 hover:border-primary/40 transition-colors"
+                      >
+                        <div className="w-9 h-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+                          <GraduationCap className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-[11px] font-mono text-muted-foreground uppercase tracking-wider">
+                            Education
+                          </p>
+                          <p className="text-sm font-semibold text-foreground mt-0.5">
+                            B.Sc. in Computer Science &amp; Engineering
+                          </p>
+                          <p className="text-xs text-muted-foreground mt-0.5">
+                            Cox&apos;s Bazar International University · GPA 3.62 / 4.00
+                          </p>
+                        </div>
+                      </a>
+                    </div>
+
+                    {/* Metrics */}
+                    <div className="grid grid-cols-3 gap-3 pt-2 border-t border-border">
+                      <a
+                        href="#projects"
+                        className="rounded-lg bg-background/60 border border-border p-3 hover:border-primary/40 transition-colors"
+                      >
+                        <div className="font-display text-xl font-bold text-foreground tabular-nums">
+                          {researchCount}
+                        </div>
+                        <div className="text-[11px] font-mono text-muted-foreground">
+                          Research Notes
+                        </div>
+                      </a>
+                      <a
+                        href="#projects"
+                        className="rounded-lg bg-background/60 border border-border p-3 hover:border-primary/40 transition-colors"
+                      >
+                        <div className="font-display text-xl font-bold text-foreground tabular-nums">
+                          {engineeringCount}
+                        </div>
+                        <div className="text-[11px] font-mono text-muted-foreground">
+                          ML Systems
+                        </div>
+                      </a>
+                      <a
+                        href="#competitive-programming"
+                        className="rounded-lg bg-background/60 border border-border p-3 hover:border-primary/40 transition-colors"
+                      >
+                        <div className="font-display text-xl font-bold text-primary tabular-nums">
+                          1,200+
+                        </div>
+                        <div className="text-[11px] font-mono text-muted-foreground">
+                          CP Solved
+                        </div>
+                      </a>
+                    </div>
+                  </>
+                )}
+
+                {tab === 'stack' && (
+                  <div className="space-y-4">
+                    <div>
+                      <div className="flex items-center gap-2 text-xs font-mono text-primary uppercase tracking-wider mb-2.5">
+                        <Cpu className="w-3.5 h-3.5" />
+                        Modeling &amp; AI Systems
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {[
+                          'PyTorch',
+                          'TensorFlow',
+                          'Transformers',
+                          'LangChain',
+                          'RAG / GraphRAG',
+                          'OpenCV',
+                          'YOLOv5',
+                          'Scikit-learn',
+                        ].map((item) => (
+                          <span
+                            key={item}
+                            className="px-2.5 py-1 rounded-md bg-background border border-border text-xs font-mono text-foreground"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pt-3 border-t border-border">
+                      <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground uppercase tracking-wider mb-2.5">
+                        <Code2 className="w-3.5 h-3.5" />
+                        Engineering &amp; MLOps
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {[
+                          'Python',
+                          'C++',
+                          'TypeScript',
+                          'FastAPI',
+                          'React',
+                          'Docker',
+                          'Kubernetes',
+                          'MLflow',
+                          'DVC',
+                        ].map((item) => (
+                          <span
+                            key={item}
+                            className="px-2.5 py-1 rounded-md bg-muted text-xs font-mono text-muted-foreground"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {tab === 'links' && (
+                  <div className="space-y-2.5">
+                    {[
+                      {
+                        label: 'Hugging Face',
+                        handle: '@rakib730',
+                        note: 'Models & Spaces',
+                        href: 'https://huggingface.co/rakib730',
+                      },
+                      {
+                        label: 'GitHub',
+                        handle: '@MDrakib-uddin',
+                        note: 'Repositories & Notebooks',
+                        href: 'https://github.com/MDrakib-uddin',
+                      },
+                      {
+                        label: 'LinkedIn',
+                        handle: 'Rakib Uddin',
+                        note: 'Experience & Network',
+                        href: 'https://www.linkedin.com/in/rakib-uddin-4050381b4/',
+                      },
+                      {
+                        label: 'Codeforces',
+                        handle: '@Rakib731',
+                        note: 'Pupil · 900+ Solved',
+                        href: 'https://codeforces.com/profile/Rakib731',
+                      },
+                    ].map((profile) => (
+                      <a
+                        key={profile.label}
+                        href={profile.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex items-center justify-between p-3 rounded-xl border border-border bg-background/60 hover:border-primary/45 transition-colors group"
+                      >
+                        <div>
+                          <div className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">
+                            {profile.label}{' '}
+                            <span className="text-xs font-mono text-muted-foreground">
+                              {profile.handle}
+                            </span>
+                          </div>
+                          <div className="text-[11px] font-mono text-muted-foreground">
+                            {profile.note}
+                          </div>
+                        </div>
+                        <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </motion.div>
         </div>
 
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-12 animate-fade-in delay-1000 hidden md:block">
-          <div
-            className="cursor-pointer group flex items-center gap-3 text-xs font-mono text-zinc-500 hover:text-white transition-colors duration-300"
+        <div className="mt-12 hidden md:flex justify-start">
+          <button
+            type="button"
+            className="cursor-pointer group flex items-center gap-3 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
             onClick={() => {
               const aboutSection = document.getElementById('about');
               if (aboutSection) {
@@ -230,11 +426,11 @@ const Hero = () => {
               }
             }}
           >
-            <div className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center group-hover:border-white/50 transition-colors">
-              <ArrowDown className="w-4 h-4" />
+            <div className="w-7 h-7 rounded-full border border-border flex items-center justify-center group-hover:border-primary transition-colors">
+              <ArrowDown className="w-3.5 h-3.5" />
             </div>
-            SCROLL TO EXPLORE
-          </div>
+            Scroll to explore
+          </button>
         </div>
       </div>
     </section>

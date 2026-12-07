@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "./components/ui/toaster";
 import { Toaster as Sonner } from "./components/ui/sonner";
 import { TooltipProvider } from "./components/ui/tooltip";
@@ -8,6 +9,8 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import AllProjects from "./pages/AllProjects";
 import Writeup from "./pages/Writeup";
+
+const Chatbot = lazy(() => import("./components/Chatbot"));
 
 const queryClient = new QueryClient();
 
@@ -22,9 +25,11 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/projects" element={<AllProjects />} />
             <Route path="/work/:slug" element={<Writeup />} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <Suspense fallback={null}>
+            <Chatbot />
+          </Suspense>
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>

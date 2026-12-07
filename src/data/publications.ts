@@ -1,10 +1,9 @@
 /**
  * Publications.
  *
- * Every entry in this file is a claim a reader can check, so the list ships
- * empty and stays empty until a real paper exists. To add one, copy the
- * template below into `publications` — the section fills itself in, no
- * component edits needed.
+ * Kept empty as a placeholder until peer-reviewed papers, workshop submissions,
+ * or preprints are ready to be listed. To add a paper, append an entry to
+ * `publications` below and the section renders it automatically.
  */
 
 export type PublicationKind =
@@ -22,76 +21,55 @@ export type PublicationStatus =
   | 'in-preparation';
 
 export interface PublicationLink {
-  /** Button text: 'PDF', 'DOI', 'arXiv', 'Code', 'Slides', 'Poster'. */
   label: string;
   href: string;
 }
 
 export interface Publication {
-  /** Stable id — used as the React key and the #anchor. */
   id: string;
   title: string;
-  /** Author names in the order printed on the paper. */
   authors: string[];
   year: number | null;
   kind: PublicationKind;
   status: PublicationStatus;
-  /** Short venue name, e.g. 'NeurIPS', 'ACL Findings', 'arXiv'. */
   venue?: string;
-  /** Full proceedings line, acceptance note, or arXiv identifier. */
   venueDetail?: string;
   abstract?: string;
   links: PublicationLink[];
-  /** Rendered behind a "BibTeX" button when present. */
   bibtex?: string;
-  /** Pins the entry to the top and highlights its left edge. */
   selected?: boolean;
 }
 
-/** The name emphasised inside author lists. */
 export const selfName = 'Rakib Uddin';
 
 export const publications: Publication[] = [
-  // Template — remove the comment markers and fill in real values.
-  //
+  // Add real papers here when published or posted:
   // {
-  //   id: 'pets-domain-shift',
-  //   title: 'How Much Fine-Tuning Does a Vision Transformer Actually Need?',
-  //   authors: ['Rakib Uddin', 'Co-author Name'],
-  //   year: 2027,
-  //   kind: 'workshop',
-  //   status: 'under-review',
-  //   venue: 'NeurIPS Workshop on ...',
-  //   venueDetail: 'Under review',
-  //   abstract:
-  //     'Two or three sentences: the question, the setup, and the single result the paper claims.',
+  //   id: 'paper-id-2026',
+  //   title: 'Paper Title',
+  //   authors: ['Rakib Uddin'],
+  //   year: 2026,
+  //   kind: 'conference',
+  //   status: 'accepted',
+  //   venue: 'Venue Name',
+  //   abstract: 'Concise abstract.',
   //   links: [
-  //     { label: 'PDF', href: '/papers/pets-domain-shift.pdf' },
+  //     { label: 'PDF', href: '/papers/paper.pdf' },
+  //     { label: 'arXiv', href: 'https://arxiv.org/abs/...' },
   //     { label: 'Code', href: 'https://github.com/MDrakib-uddin/...' },
   //   ],
-  //   bibtex: `@inproceedings{uddin2027pets,
-  //   title={...},
-  //   author={Uddin, Rakib and ...},
-  //   year={2027}
-  // }`,
+  //   bibtex: `@inproceedings{uddin2026paper, ...}`,
   //   selected: true,
   // },
 ];
 
-/**
- * Work that is not submitted yet. Kept in a separate list so nothing above can
- * be mistaken for a paper that already exists.
- */
 export interface PendingWork {
   title: string;
-  /** 'Drafting', 'Running baselines', 'Internal review' — whatever is true. */
   stage: string;
   note: string;
 }
 
-export const inPreparation: PendingWork[] = [
-  // { title: '...', stage: 'Drafting', note: 'What still has to happen first.' },
-];
+export const inPreparation: PendingWork[] = [];
 
 export const kindLabel: Record<PublicationKind, string> = {
   conference: 'Conference',
@@ -117,7 +95,6 @@ const statusRank: Record<PublicationStatus, number> = {
   'in-preparation': 4,
 };
 
-/** Selected first, then newest year, then closest to publication. */
 export const sortedPublications = [...publications].sort((a, b) => {
   if (Boolean(b.selected) !== Boolean(a.selected)) return b.selected ? 1 : -1;
   if ((b.year ?? 0) !== (a.year ?? 0)) return (b.year ?? 0) - (a.year ?? 0);

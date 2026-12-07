@@ -15,41 +15,69 @@ import {
   SiJupyter,
   SiKubernetes,
   SiMlflow,
+  SiOpencv,
+  SiGo,
+  SiGrafana,
+  SiLangchain,
 } from 'react-icons/si';
+import { Cpu, Layers, Terminal, Workflow } from 'lucide-react';
 import { motion } from 'framer-motion';
 import SectionHeading from './motion/SectionHeading';
 import { staggerContainer, staggerItem, viewportOnce } from './motion/variants';
 
 const skillCategories = [
   {
-    title: 'Research & machine learning',
+    title: 'Deep Learning & AI Research',
+    subtitle: 'Modeling, fine-tuning & vision/NLP/audio',
+    icon: Cpu,
+    accent: 'text-primary bg-primary/10 border-primary/20',
     skills: [
       { name: 'PyTorch', icon: SiPytorch },
-      { name: 'TensorFlow', icon: SiTensorflow },
-      { name: 'Transformers', icon: SiHuggingface },
+      { name: 'TensorFlow & Keras', icon: SiTensorflow },
+      { name: 'Hugging Face Transformers', icon: SiHuggingface },
       { name: 'Scikit-learn', icon: SiScikitlearn },
-      { name: 'Pandas', icon: SiPandas },
-      { name: 'NumPy', icon: SiNumpy },
-      { name: 'Jupyter', icon: SiJupyter },
+      { name: 'OpenCV & YOLOv5', icon: SiOpencv },
+      { name: 'Pandas & NumPy', icon: SiPandas },
+      { name: 'Jupyter Notebooks', icon: SiJupyter },
     ],
   },
   {
-    title: 'Engineering & delivery',
+    title: 'AI Automation & LLM Systems',
+    subtitle: 'Retrieval, agents & structured pipelines',
+    icon: Layers,
+    accent: 'text-accent-cyan bg-accent-cyan/10 border-accent-cyan/20',
+    skills: [
+      { name: 'LangChain', icon: SiLangchain },
+      { name: 'Retrieval-Augmented Generation (RAG)', icon: SiHuggingface },
+      { name: 'GraphRAG Pipelines', icon: SiNumpy },
+      { name: 'FastAPI Inference Services', icon: SiFastapi },
+      { name: 'Gradio Model Demos', icon: SiPython },
+    ],
+  },
+  {
+    title: 'Software Engineering',
+    subtitle: 'Languages & application interfaces',
+    icon: Terminal,
+    accent: 'text-emerald-500 bg-emerald-500/10 border-emerald-500/20',
     skills: [
       { name: 'Python', icon: SiPython },
+      { name: 'C / C++', icon: SiCplusplus },
       { name: 'JavaScript & TypeScript', icon: SiJavascript },
       { name: 'React', icon: SiReact },
-      { name: 'FastAPI', icon: SiFastapi },
-      { name: 'C++', icon: SiCplusplus },
+      { name: 'Golang', icon: SiGo },
     ],
   },
   {
-    title: 'Tools & workflows',
+    title: 'MLOps & Infrastructure',
+    subtitle: 'Containerization, tracking & observability',
+    icon: Workflow,
+    accent: 'text-amber-500 bg-amber-500/10 border-amber-500/20',
     skills: [
       { name: 'Docker', icon: SiDocker },
       { name: 'Kubernetes', icon: SiKubernetes },
-      { name: 'MLflow', icon: SiMlflow },
-      { name: 'Git', icon: SiGit },
+      { name: 'MLflow & DVC', icon: SiMlflow },
+      { name: 'Grafana Monitoring', icon: SiGrafana },
+      { name: 'Git & CI/CD', icon: SiGit },
     ],
   },
 ];
@@ -57,13 +85,13 @@ const skillCategories = [
 const Skills = () => (
   <section
     id="skills"
-    className="py-20 sm:py-24 bg-black border-t border-white/10 font-sans"
+    className="py-20 sm:py-24 bg-background border-t border-border font-sans"
   >
     <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
       <SectionHeading
-        eyebrow="Skills"
-        title="Tools on both tracks"
-        description="Split by whether they serve the experiment or the system; no self-rated proficiency scores."
+        eyebrow="Technical Stack"
+        title="Tools across research & production"
+        description="Organized by role in the AI lifecycle — from exploratory training and RAG pipelines to containerized MLOps deployment."
         className="mb-12"
       />
 
@@ -72,32 +100,34 @@ const Skills = () => (
         initial="hidden"
         whileInView="visible"
         viewport={viewportOnce}
-        className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/10 border border-white/10"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"
       >
         {skillCategories.map((category) => (
           <motion.section
             key={category.title}
             variants={staggerItem}
-            className="group/category bg-black p-7 sm:p-8 transition-colors duration-300 hover:bg-white/[0.03]"
+            className="group/category rounded-2xl border border-border bg-surface p-6 transition-all duration-300 hover:border-primary/40 shadow-sm"
           >
-            <h3 className="text-sm font-medium text-zinc-300 mb-6 group-hover/category:text-white transition-colors">
+            <div className={`w-10 h-10 rounded-xl border flex items-center justify-center mb-4 ${category.accent}`}>
+              <category.icon className="w-5 h-5" aria-hidden="true" />
+            </div>
+            <h3 className="font-display text-base font-semibold text-foreground mb-1">
               {category.title}
             </h3>
-            <ul className="space-y-4">
+            <p className="text-xs text-muted-foreground mb-5 pb-4 border-b border-border/70">
+              {category.subtitle}
+            </p>
+            <ul className="space-y-3">
               {category.skills.map((skill) => (
                 <li
                   key={skill.name}
-                  className="group flex items-center gap-3 text-zinc-300 transition-colors duration-200 hover:text-white"
+                  className="group flex items-center gap-3 text-muted-foreground transition-colors duration-200 hover:text-foreground"
                 >
                   <skill.icon
                     aria-hidden="true"
-                    className="w-4 h-4 text-zinc-500 transition-colors duration-300 group-hover:text-white"
+                    className="w-4 h-4 text-primary/75 transition-colors duration-200 group-hover:text-primary shrink-0"
                   />
-                  <span className="text-sm">{skill.name}</span>
-                  <span
-                    aria-hidden="true"
-                    className="ml-auto h-px w-0 bg-white/40 transition-all duration-300 group-hover:w-6"
-                  />
+                  <span className="text-xs sm:text-sm">{skill.name}</span>
                 </li>
               ))}
             </ul>

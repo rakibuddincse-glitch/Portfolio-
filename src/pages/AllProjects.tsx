@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import ProjectCard from '../components/ProjectCard';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import TerminalOverlay from '../components/TerminalOverlay';
 import { TerminalProvider } from '../components/TerminalContext';
 import { projects, type Track } from '../data/projects';
 import { staggerContainer } from '../components/motion/variants';
@@ -26,7 +27,8 @@ const AllProjects = () => {
 
   return (
     <TerminalProvider>
-      <div className="min-h-screen bg-black relative font-sans selection:bg-white/30">
+      <div className="min-h-screen bg-background text-foreground relative font-sans">
+        <TerminalOverlay />
         <Header />
 
         <main className="relative z-10 pt-32 pb-24">
@@ -35,26 +37,25 @@ const AllProjects = () => {
             <div className="mb-12">
               <button
                 onClick={() => navigate('/')}
-                className="group flex items-center gap-2 text-zinc-500 hover:text-white transition-colors mb-6 text-sm font-medium"
+                className="group flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-6 text-sm font-medium"
               >
                 <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-                Back to the front page
+                Back to portfolio
               </button>
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-4xl md:text-5xl font-semibold tracking-tight text-white"
+                className="font-display text-4xl md:text-5xl font-bold tracking-tight text-foreground"
               >
-                Archive
+                Project &amp; Experiment Archive
               </motion.h1>
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
-                className="mt-4 text-zinc-500 max-w-2xl text-sm sm:text-base leading-relaxed"
+                className="mt-4 text-muted-foreground max-w-2xl text-sm sm:text-base leading-relaxed"
               >
-                Research experiments and engineering work in one place. Entries
-                without a published artifact are documented on request.
+                Reproducible machine-learning research experiments and production engineering systems in one archive.
               </motion.p>
             </div>
 
@@ -72,16 +73,14 @@ const AllProjects = () => {
                     key={option.value}
                     onClick={() => setFilter(option.value)}
                     aria-pressed={isActive}
-                    className={`px-4 py-2 text-xs font-mono border transition-all duration-200 active:scale-[0.97] ${
+                    className={`px-4 py-2 rounded-xl text-xs font-mono border transition-all duration-200 active:scale-[0.97] ${
                       isActive
-                        ? 'bg-white text-black border-white'
-                        : 'bg-transparent text-zinc-400 border-white/20 hover:text-white hover:border-white/50'
+                        ? 'bg-primary text-primary-foreground border-primary shadow-sm'
+                        : 'bg-surface text-muted-foreground border-border hover:text-foreground hover:border-primary/40'
                     }`}
                   >
                     {option.label}
-                    <span className={`ml-2 ${isActive ? 'text-zinc-600' : 'text-zinc-600'}`}>
-                      {count}
-                    </span>
+                    <span className="ml-2 opacity-75">{count}</span>
                   </button>
                 );
               })}
@@ -93,7 +92,7 @@ const AllProjects = () => {
               variants={staggerContainer}
               initial="hidden"
               animate="visible"
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/10 border border-white/10"
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
             >
               {visible.map((project) => (
                 <ProjectCard key={project.title} project={project} />

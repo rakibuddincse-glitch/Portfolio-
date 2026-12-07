@@ -1,35 +1,41 @@
 import { Suspense, lazy } from 'react';
-const Header = lazy(() => import('../components/Header'));
+import Header from '../components/Header';
+import Footer from '../components/Footer';
 const Hero = lazy(() => import('../components/Hero'));
 const About = lazy(() => import('../components/About'));
 const TrackTicker = lazy(() => import('../components/TrackTicker'));
+const Experience = lazy(() => import('../components/Experience'));
 const ResearchInterests = lazy(() => import('../components/ResearchInterests'));
-const ResearchProjects = lazy(() => import('../components/ResearchProjects'));
 const Publications = lazy(() => import('../components/Publications'));
-const EngineeringWork = lazy(() => import('../components/EngineeringWork'));
-const CompetitiveProgramming = lazy(() => import('../components/CompetitiveProgramming'));
+const Projects = lazy(() => import('../components/Projects'));
 const Education = lazy(() => import('../components/Education'));
 const Skills = lazy(() => import('../components/Skills'));
+const CompetitiveProgramming = lazy(() => import('../components/CompetitiveProgramming'));
 const Contact = lazy(() => import('../components/Contact'));
-const Footer = lazy(() => import('../components/Footer'));
 import { TerminalProvider } from '../components/TerminalContext';
 import TerminalOverlay from '../components/TerminalOverlay';
 
 const Index = () => {
   return (
     <TerminalProvider>
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen bg-background text-foreground">
         <TerminalOverlay />
-        <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div></div>}>
+        <Suspense
+          fallback={
+            <div className="min-h-screen flex items-center justify-center bg-background">
+              <div className="animate-spin rounded-full h-9 w-9 border-2 border-primary/20 border-t-primary" />
+            </div>
+          }
+        >
           <Header />
           <main>
             <Hero />
             <About />
             <TrackTicker />
+            <Experience />
             <ResearchInterests />
-            <ResearchProjects />
             <Publications />
-            <EngineeringWork />
+            <Projects />
             <Education />
             <Skills />
             <CompetitiveProgramming />
